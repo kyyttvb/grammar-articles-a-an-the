@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Articles: Cafés, Food & Money</title>
+<link rel="icon" type="image/png" href="favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 45%, #fed7aa 100%);
+      color: #1c1917;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Warm sunset gradient accents */
+    .sunset-gradient {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%);
+    }
+
+    .soft-orange-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 146, 60, 0.25);
+      box-shadow: 0 20px 50px -15px rgba(194, 65, 12, 0.14);
+    }
+
+    .slide {
+      display: none;
+      animation: slideFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .pill-tag {
+      background: linear-gradient(135deg, #ffedd5, #fed7aa);
+      color: #9a3412;
+    }
+
+    .quiz-btn {
+      transition: all 0.2s ease;
+    }
+
+    .quiz-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    /* Custom subtle scrollbar for smaller screens */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fdba74;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen select-none sm:select-auto">
+
+  <!-- Top Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-1.5 bg-orange-200/70 z-50">
+    <div id="progressBar" class="h-full sunset-gradient transition-all duration-300 ease-out" style="width: 7.69%;"></div>
+  </div>
+
+  <!-- Top Minimal Header -->
+  <header class="w-full max-w-5xl mx-auto px-4 sm:px-8 pt-5 pb-2 flex items-center justify-between text-xs sm:text-sm text-stone-600">
+    <div class="flex items-center gap-2 font-semibold text-orange-800">
+      <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+      <span>English Grammar Guide</span>
+    </div>
+    <div id="slideTopicBadge" class="pill-tag px-3 py-1 rounded-full font-medium text-xs tracking-wide">
+      Introduction
+    </div>
+  </header>
+
+  <!-- Main Slide Container -->
+  <main class="flex-1 flex items-center justify-center w-full max-w-5xl mx-auto px-4 sm:px-8 py-3">
+    <div class="soft-orange-card w-full rounded-3xl p-6 sm:p-10 md:p-12 min-h-[460px] sm:min-h-[500px] flex flex-col justify-center relative overflow-hidden">
+
+      <!-- Decorative soft orange glow -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full bg-gradient-to-br from-orange-300/30 to-amber-200/10 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-gradient-to-tr from-orange-400/20 to-amber-100/10 blur-2xl"></div>
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active flex-col items-start justify-center gap-6 relative z-10" data-topic="Welcome">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-800 text-xs sm:text-sm font-semibold">
+          <span>☕</span>
+          <span>Real-Life English Grammar</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-stone-900 leading-tight">
+          A, An, The <span class="text-transparent bg-clip-text sunset-gradient">&amp; No Article</span>
+        </h1>
+        <p class="text-base sm:text-xl text-stone-600 max-w-2xl leading-relaxed">
+          Master the small words that make a big difference in <strong class="text-stone-800">cafés, restaurants, meals,</strong> and <strong class="text-stone-800">paying the bill</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <div class="px-4 py-2.5 rounded-2xl bg-orange-50 border border-orange-200/80 text-sm text-stone-700">
+            🥐 Ordering food &amp; drinks
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-orange-50 border border-orange-200/80 text-sm text-stone-700">
+            🍽️ Breakfast, lunch &amp; dinner
+          </div>
+          <div class="px-4 py-2.5 rounded-2xl bg-orange-50 border border-orange-200/80 text-sm text-stone-700">
+            💳 Cash, cards &amp; tips
+          </div>
+        </div>
+        <div class="pt-4">
+          <button onclick="nextSlide()" class="sunset-gradient text-white font-semibold px-6 py-3 rounded-2xl shadow-lg shadow-orange-500/25 hover:opacity-95 transition flex items-center gap-2 text-sm sm:text-base">
+            <span>Start Learning</span>
+            <span>→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: The 3 Options Overview -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Overview">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">The 3 Simple Choices</h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Before a noun (like <em>cup, water, waiter</em>), choose one of three options:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Card 1 -->
+          <div class="rounded-2xl p-5 bg-gradient-to-b from-orange-50 to-white border border-orange-200 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl sunset-gradient text-white font-bold text-sm mb-3">A / AN</span>
+              <h3 class="font-bold text-lg text-stone-900">One, Not Specific</h3>
+              <p class="text-sm text-stone-600 mt-1">Any single countable thing. Listener doesn't know which one yet.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-orange-100/60 text-sm text-stone-800">
+              "I'd like <strong class="text-orange-700">a</strong> croissant and <strong class="text-orange-700">an</strong> orange juice."
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="rounded-2xl p-5 bg-gradient-to-b from-amber-50 to-white border border-amber-200 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-stone-800 text-white font-bold text-sm mb-3">THE</span>
+              <h3 class="font-bold text-lg text-stone-900">Specific &amp; Shared</h3>
+              <p class="text-sm text-stone-600 mt-1">Both you and the listener know <em>exactly</em> which one you mean.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-100/60 text-sm text-stone-800">
+              "Could you bring <strong class="text-orange-700">the</strong> bill, please?"
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="rounded-2xl p-5 bg-gradient-to-b from-stone-50 to-white border border-stone-200 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-xl bg-stone-200 text-stone-800 font-bold text-sm mb-3">Ø NO ARTICLE</span>
+              <h3 class="font-bold text-lg text-stone-900">General / Uncountable</h3>
+              <p class="text-sm text-stone-600 mt-1">Things in general, plurals, uncountable food/drinks, and meals.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-stone-100 text-sm text-stone-800">
+              "I love <strong class="text-orange-700">—</strong> tea, and I pay in <strong class="text-orange-700">—</strong> cash."
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: A vs AN (Sound, Not Spelling!) -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="A vs. An">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">A vs. An: Listen to the <span class="text-orange-600">Sound</span>!</h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Do not look at the first letter. Listen to the <strong>first sound</strong> of the next word.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- A box -->
+          <div class="rounded-2xl p-5 bg-orange-50/80 border border-orange-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xl font-extrabold text-orange-700">A + Consonant Sound</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-orange-700 border border-orange-200">/b/, /m/, /j/</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-stone-800">
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl">
+                <span><strong class="text-orange-600">a</strong> menu / <strong class="text-orange-600">a</strong> tip</span>
+                <span class="text-xs text-stone-500">normal consonants</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border-l-4 border-orange-500">
+                <span><strong class="text-orange-600">a</strong> euro coin</span>
+                <span class="text-xs font-medium text-orange-700">sounds like "YOO-ro" ⚠️</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border-l-4 border-orange-500">
+                <span><strong class="text-orange-600">a</strong> uniform</span>
+                <span class="text-xs font-medium text-orange-700">sounds like "YOO-niform" ⚠️</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- AN box -->
+          <div class="rounded-2xl p-5 bg-amber-50/80 border border-amber-200">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xl font-extrabold text-amber-800">AN + Vowel Sound</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white text-amber-800 border border-amber-200">/a/, /e/, /o/</span>
+            </div>
+            <ul class="space-y-2.5 text-sm sm:text-base text-stone-800">
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl">
+                <span><strong class="text-orange-600">an</strong> espresso / <strong class="text-orange-600">an</strong> apple</span>
+                <span class="text-xs text-stone-500">normal vowels</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl">
+                <span><strong class="text-orange-600">an</strong> empty table</span>
+                <span class="text-xs text-stone-500">adjective starts with vowel</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3.5 py-2 rounded-xl border-l-4 border-orange-500">
+                <span><strong class="text-orange-600">an</strong> hour for lunch</span>
+                <span class="text-xs font-medium text-orange-700">silent "h" → "OUR" ⚠️</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: When to use A / AN -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Using A / An">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">When to Use <span class="text-orange-600">A / An</span></h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Only with <strong>singular countable</strong> nouns (things you can count: 1, 2, 3...).</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-orange-200/80 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-bold flex items-center justify-center mb-3">1</div>
+            <h3 class="font-bold text-stone-900 mb-1">Ordering One Item</h3>
+            <p class="text-sm text-stone-600 mb-3">When you ask for one item from the menu.</p>
+            <p class="text-sm bg-orange-50 p-3 rounded-xl text-stone-800">
+              "Can I have <strong class="text-orange-600">a</strong> sandwich and <strong class="text-orange-600">a</strong> bottle of water?"
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-orange-200/80 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-bold flex items-center justify-center mb-3">2</div>
+            <h3 class="font-bold text-stone-900 mb-1">First Time Mentioned</h3>
+            <p class="text-sm text-stone-600 mb-3">Introducing something new in the conversation.</p>
+            <p class="text-sm bg-orange-50 p-3 rounded-xl text-stone-800">
+              "Look, there is <strong class="text-orange-600">a</strong> free table near the window!"
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-orange-200/80 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-orange-100 text-orange-700 font-bold flex items-center justify-center mb-3">3</div>
+            <h3 class="font-bold text-stone-900 mb-1">Jobs &amp; Roles</h3>
+            <p class="text-sm text-stone-600 mb-3">Always use <em>a/an</em> when saying someone's job.</p>
+            <p class="text-sm bg-orange-50 p-3 rounded-xl text-stone-800">
+              "Mark is <strong class="text-orange-600">a</strong> waiter, and Anna is <strong class="text-orange-600">a</strong> barista."
+            </p>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-orange-100/70 border border-orange-200 text-sm text-stone-800 flex items-center gap-3">
+          <span class="text-lg">💡</span>
+          <span><strong>Remember:</strong> Never use <em>a/an</em> with plural nouns! Say <em>"two menus"</em>, NOT <em>"a menus"</em>.</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: When to use THE -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Using The">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">When to Use <span class="text-orange-600">The</span></h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Use <strong>the</strong> (with singular, plural, or uncountable nouns) when <strong>both people know which one</strong>.</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-600">1. Mentioned Before</span>
+              <p class="text-stone-800 text-sm sm:text-base mt-0.5">
+                "We ordered <strong>a pizza</strong> and <strong>a salad</strong>. <strong class="text-orange-600">The</strong> pizza was hot, but <strong class="text-orange-600">the</strong> salad was cold."
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-600">2. Clear from the Situation (At the Table)</span>
+              <p class="text-stone-800 text-sm sm:text-base mt-0.5">
+                "Please pass <strong class="text-orange-600">the</strong> salt." &nbsp;•&nbsp; "Where is <strong class="text-orange-600">the</strong> restroom?" &nbsp;•&nbsp; "Check <strong class="text-orange-600">the</strong> bill."
+              </p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-orange-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-orange-600">3. Specific Food or Place</span>
+              <p class="text-stone-800 text-sm sm:text-base mt-0.5">
+                "<strong class="text-orange-600">The</strong> coffee <em>in this café</em> is amazing!" <span class="text-stone-500 text-xs">(not all coffee in the world—this specific coffee)</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: THE — Unique & Superlatives -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="The: Superlatives & Order">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900"><span class="text-orange-600">The</span> + Best, First &amp; Only</h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">When there is only one top choice or clear order on the menu, always use <strong>the</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200">
+            <h3 class="font-bold text-lg text-stone-900 mb-2">🏆 Superlatives (-est / most)</h3>
+            <p class="text-sm text-stone-600 mb-4">Comparing dishes or prices on a menu:</p>
+            <ul class="space-y-2 text-sm sm:text-base text-stone-800">
+              <li class="bg-white p-3 rounded-xl">• "What is <strong class="text-orange-600">the best</strong> dish here?"</li>
+              <li class="bg-white p-3 rounded-xl">• "This is <strong class="text-orange-600">the cheapest</strong> wine on the list."</li>
+              <li class="bg-white p-3 rounded-xl">• "It's <strong class="text-orange-600">the most popular</strong> bakery in town."</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200">
+            <h3 class="font-bold text-lg text-stone-900 mb-2">🔢 Order &amp; Unique Roles</h3>
+            <p class="text-sm text-stone-600 mb-4">Courses of a meal and restaurant staff:</p>
+            <ul class="space-y-2 text-sm sm:text-base text-stone-800">
+              <li class="bg-white p-3 rounded-xl">• "<strong class="text-orange-600">The first</strong> course is soup."</li>
+              <li class="bg-white p-3 rounded-xl">• "<strong class="text-orange-600">The main</strong> course is grilled fish."</li>
+              <li class="bg-white p-3 rounded-xl">• "Compliments to <strong class="text-orange-600">the chef</strong>!" <span class="text-xs text-stone-500">(the chef of this place)</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: ZERO ARTICLE — Uncountable Food, Drinks & Money -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Zero Article">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">No Article: Food, Drinks &amp; Money</h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Do <strong>not</strong> use <em>a/an</em> with uncountable nouns or plural nouns when speaking <strong>in general</strong>.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <h3 class="font-bold text-stone-900 mb-2 flex items-center gap-2">
+              <span>🥗</span> Uncountable Words (No <em>a/an</em>!)
+            </h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">water</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">milk</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">sugar</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">bread</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">rice</span>
+              <span class="px-2.5 py-1 rounded-lg bg-orange-100 text-orange-800 text-xs font-semibold">soup</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">money</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">cash</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-semibold">change</span>
+            </div>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li>✅ "Do you take <strong class="text-orange-600">—</strong> sugar in your tea?"</li>
+              <li>✅ "I don't have <strong class="text-orange-600">—</strong> cash with me."</li>
+              <li>❌ <em>"I need a money."</em> → ✅ <em>"I need money / some money."</em></li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <h3 class="font-bold text-stone-900 mb-2 flex items-center gap-2">
+              <span>🍎</span> Plurals in General (No <em>the</em>!)
+            </h3>
+            <p class="text-sm text-stone-600 mb-4">When you talk about all things of that kind:</p>
+            <ul class="space-y-2.5 text-sm text-stone-700">
+              <li class="p-2.5 rounded-xl bg-stone-50">✅ "<strong class="text-orange-600">—</strong> Restaurants in this street are expensive."</li>
+              <li class="p-2.5 rounded-xl bg-stone-50">✅ "I like <strong class="text-orange-600">—</strong> sweet desserts."</li>
+              <li class="p-2.5 rounded-xl bg-stone-50">✅ "<strong class="text-orange-600">—</strong> Prices include tax."</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Pitfall #1 — Coffee & Drinks -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Tricky Rule #1">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full sunset-gradient text-white text-xs font-bold uppercase">Trap #1</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">"Coffee" vs. "A Coffee"</h2>
+        </div>
+        <p class="text-stone-600 text-sm sm:text-base">Drinks like <em>coffee, tea, juice,</em> and <em>beer</em> are uncountable—<strong>except</strong> when you order cups or glasses in a café!</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <span class="text-xs font-bold uppercase text-stone-500">As a Liquid (Uncountable)</span>
+            <h3 class="text-xl font-bold text-stone-900 mt-1 mb-3">No Article (—)</h3>
+            <div class="space-y-2.5 text-sm sm:text-base">
+              <p class="p-3 rounded-xl bg-white border border-stone-200">"<strong class="text-orange-600">—</strong> Coffee wakes me up in the morning."</p>
+              <p class="p-3 rounded-xl bg-white border border-stone-200">"Do you prefer <strong class="text-orange-600">—</strong> tea or <strong class="text-orange-600">—</strong> coffee?"</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-orange-50 border border-orange-200">
+            <span class="text-xs font-bold uppercase text-orange-600">As a Cup / Glass (Countable)</span>
+            <h3 class="text-xl font-bold text-stone-900 mt-1 mb-3">A / Two / Three...</h3>
+            <div class="space-y-2.5 text-sm sm:text-base">
+              <p class="p-3 rounded-xl bg-white border border-orange-200">"<strong class="text-orange-600">A</strong> black coffee to go, please." <span class="text-xs text-stone-500">(= 1 cup)</span></p>
+              <p class="p-3 rounded-xl bg-white border border-orange-200">"Can we have <strong class="text-orange-600">two coffees</strong> and <strong class="text-orange-600">an orange juice</strong>?"</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Pitfall #2 — Meals (Breakfast, Lunch, Dinner) -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Tricky Rule #2">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full sunset-gradient text-white text-xs font-bold uppercase">Trap #2</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">Breakfast, Lunch &amp; Dinner</h2>
+        </div>
+        <p class="text-stone-600 text-sm sm:text-base">Normally, names of daily meals use <strong>NO article</strong>. Look at the 3 cases:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-stone-200">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-stone-200 text-stone-800 text-xs font-bold mb-2">Normal Rule: Ø</span>
+            <h3 class="font-bold text-stone-900 mb-2">Daily Routine</h3>
+            <ul class="space-y-2 text-sm text-stone-700">
+              <li>• "We have <strong class="text-orange-600">—</strong> breakfast at 8."</li>
+              <li>• "What's for <strong class="text-orange-600">—</strong> dinner?"</li>
+              <li>• "Let's meet after <strong class="text-orange-600">—</strong> lunch."</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-orange-50 border border-orange-200">
+            <span class="inline-block px-2.5 py-1 rounded-lg sunset-gradient text-white text-xs font-bold mb-2">Exception 1: A / AN</span>
+            <h3 class="font-bold text-stone-900 mb-2">+ Adjective</h3>
+            <p class="text-xs text-stone-600 mb-2">When you describe the type of meal:</p>
+            <ul class="space-y-2 text-sm text-stone-800">
+              <li>• "We had <strong class="text-orange-600">a quick</strong> lunch."</li>
+              <li>• "Thank you for <strong class="text-orange-600">a lovely</strong> dinner!"</li>
+            </ul>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-stone-800 text-white text-xs font-bold mb-2">Exception 2: THE</span>
+            <h3 class="font-bold text-stone-900 mb-2">Specific Meal</h3>
+            <p class="text-xs text-stone-600 mb-2">When talking about one particular meal:</p>
+            <ul class="space-y-2 text-sm text-stone-800">
+              <li>• "<strong class="text-orange-600">The</strong> breakfast <em>at this hotel</em> is great."</li>
+              <li>• "Did you enjoy <strong class="text-orange-600">the</strong> dinner yesterday?"</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Pitfall #3 — Money & Payment Expressions -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Tricky Rule #3">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full sunset-gradient text-white text-xs font-bold uppercase">Trap #3</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">Money &amp; Paying the Bill</h2>
+        </div>
+        <p class="text-stone-600 text-sm sm:text-base">Payment phrases in English have fixed rules. Compare these pairs carefully:</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-orange-200">
+            <h3 class="font-bold text-orange-700 text-sm uppercase tracking-wide mb-2">💳 Card vs. Cash</h3>
+            <ul class="space-y-2.5 text-sm sm:text-base text-stone-800">
+              <li>• "Can I pay <strong class="text-orange-600">by — card</strong>?" <span class="text-xs text-stone-500">(no article!)</span></li>
+              <li>• "Can I pay <strong class="text-orange-600">with a credit card</strong>?" <span class="text-xs text-stone-500">(with + a)</span></li>
+              <li>• "I'll pay <strong class="text-orange-600">in — cash</strong>." <span class="text-xs text-stone-500">(no article!)</span></li>
+            </ul>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-orange-200">
+            <h3 class="font-bold text-orange-700 text-sm uppercase tracking-wide mb-2">🧾 Bill, Tip &amp; Change</h3>
+            <ul class="space-y-2.5 text-sm sm:text-base text-stone-800">
+              <li>• "Ask for <strong class="text-orange-600">the bill / the check</strong>." <span class="text-xs text-stone-500">(specific)</span></li>
+              <li>• "Let's leave <strong class="text-orange-600">a tip</strong>." <span class="text-xs text-stone-500">(countable: a tip)</span></li>
+              <li>• "Keep <strong class="text-orange-600">the change</strong>!" <span class="text-xs text-stone-500">(the money left over)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200 text-sm text-stone-800 flex items-center gap-3">
+          <span class="text-lg">💵</span>
+          <span><strong>Notes &amp; Coins:</strong> Countable! Say <em>"<strong>a</strong> 20-dollar note"</em>, <em>"<strong>a</strong> coin"</em>, but <em>"I don't have any <strong>—</strong> small change"</em>.</span>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Pitfall #4 — Places & Services -->
+      <section class="slide flex-col gap-6 relative z-10" data-topic="Tricky Rule #4">
+        <div class="flex items-center gap-3">
+          <span class="px-3 py-1 rounded-full sunset-gradient text-white text-xs font-bold uppercase">Trap #4</span>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">Cafés, Shops &amp; Services</h2>
+        </div>
+        <p class="text-stone-600 text-sm sm:text-base">Going out to eat or get cash? Notice when we use <strong>a</strong>, <strong>the</strong>, or <strong>no article</strong>:</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-orange-50/70 border border-orange-200">
+            <h3 class="font-bold text-stone-900 mb-2">Any Place → <span class="text-orange-600">A / An</span></h3>
+            <p class="text-xs text-stone-600 mb-3">You haven't chosen a specific one yet:</p>
+            <p class="text-sm bg-white p-3 rounded-xl text-stone-800">
+              "Let's find <strong class="text-orange-600">a</strong> nice café."<br/>
+              "Is there <strong class="text-orange-600">an</strong> ATM near here?"
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200">
+            <h3 class="font-bold text-stone-900 mb-2">Local Services → <span class="text-orange-600">The</span></h3>
+            <p class="text-xs text-stone-600 mb-3">Usual places in your town or shared spot:</p>
+            <p class="text-sm bg-white p-3 rounded-xl text-stone-800">
+              "I'm going to <strong class="text-orange-600">the</strong> bank / <strong class="text-orange-600">the</strong> supermarket."<br/>
+              "Meet me at <strong class="text-orange-600">the</strong> café on the corner."
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200">
+            <h3 class="font-bold text-stone-900 mb-2">Fixed Places → <span class="text-orange-600">Ø</span></h3>
+            <p class="text-xs text-stone-600 mb-3">No article with <em>home</em> and <em>work</em>:</p>
+            <p class="text-sm bg-white p-3 rounded-xl text-stone-800">
+              "I eat lunch at <strong class="text-orange-600">—</strong> work."<br/>
+              "Let's order pizza at <strong class="text-orange-600">—</strong> home."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Quick Cheat Sheet -->
+      <section class="slide flex-col gap-5 relative z-10" data-topic="Summary">
+        <div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-stone-900">Quick Cheat Sheet</h2>
+          <p class="text-stone-600 mt-1 text-sm sm:text-base">Keep these golden examples in your pocket:</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-orange-200 bg-white">
+          <table class="w-full text-left border-collapse text-sm sm:text-base">
+            <thead>
+              <tr class="bg-orange-100/80 text-orange-950">
+                <th class="p-3.5 font-bold">Article</th>
+                <th class="p-3.5 font-bold">Main Idea</th>
+                <th class="p-3.5 font-bold">Café &amp; Money Examples</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-orange-100 text-stone-800">
+              <tr>
+                <td class="p-3.5 font-extrabold text-orange-600 whitespace-nowrap">A / AN</td>
+                <td class="p-3.5">1 countable item (any), jobs, <em>a</em> + adjective + meal</td>
+                <td class="p-3.5"><strong>a</strong> coffee, <strong>an</strong> apple, <strong>a</strong> euro, leave <strong>a</strong> tip, <strong>a</strong> quick lunch</td>
+              </tr>
+              <tr class="bg-orange-50/30">
+                <td class="p-3.5 font-extrabold text-stone-900 whitespace-nowrap">THE</td>
+                <td class="p-3.5">Specific (both know), superlatives, local services</td>
+                <td class="p-3.5"><strong>the</strong> bill, <strong>the</strong> waiter, <strong>the</strong> best cake, go to <strong>the</strong> bank</td>
+              </tr>
+              <tr>
+                <td class="p-3.5 font-extrabold text-stone-500 whitespace-nowrap">Ø (NONE)</td>
+                <td class="p-3.5">Uncountable, general plurals, daily meals, fixed phrases</td>
+                <td class="p-3.5">drink <strong>—</strong> water, pay in <strong>—</strong> cash / by <strong>—</strong> card, have <strong>—</strong> dinner</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Interactive Mini-Quiz -->
+      <section class="slide flex-col gap-5 relative z-10" data-topic="Practice">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stone-900">Quick Café Check! ☕</h2>
+            <p class="text-stone-600 text-sm">Tap the right option for each sentence.</p>
+          </div>
+          <button onclick="resetQuiz()" class="self-start sm:self-auto text-xs font-semibold px-3.5 py-2 rounded-xl bg-orange-100 text-orange-800 hover:bg-orange-200 transition">
+            ↻ Reset Quiz
+          </button>
+        </div>
+
+        <div id="quizContainer" class="space-y-3.5">
+          <!-- Question 1 -->
+          <div class="quiz-item p-4 rounded-2xl bg-white border border-orange-200" data-answer="a" data-explanation="Correct! 'Euro' starts with a /j/ consonant sound ('yoo-ro'), so we use 'a'.">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <p class="text-sm sm:text-base font-medium text-stone-800">
+                1. Excuse me, do you have <span class="blank-slot inline-block min-w-[44px] text-center font-bold text-orange-600 border-b-2 border-orange-400">___</span> euro coin for the coffee machine?
+              </p>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="checkAnswer(this, 'a')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">a</button>
+                <button onclick="checkAnswer(this, 'an')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">an</button>
+                <button onclick="checkAnswer(this, 'the')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">the</button>
+                <button onclick="checkAnswer(this, '—')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">—</button>
+              </div>
+            </div>
+            <p class="feedback-text text-xs mt-2 hidden font-medium"></p>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-item p-4 rounded-2xl bg-white border border-orange-200" data-answer="—" data-explanation="Spot on! 'Pay in cash' and 'pay by card' are fixed expressions with no article.">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <p class="text-sm sm:text-base font-medium text-stone-800">
+                2. We don't take cards here. You can only pay in <span class="blank-slot inline-block min-w-[44px] text-center font-bold text-orange-600 border-b-2 border-orange-400">___</span> cash.
+              </p>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="checkAnswer(this, 'a')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">a</button>
+                <button onclick="checkAnswer(this, 'an')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">an</button>
+                <button onclick="checkAnswer(this, 'the')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">the</button>
+                <button onclick="checkAnswer(this, '—')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">—</button>
+              </div>
+            </div>
+            <p class="feedback-text text-xs mt-2 hidden font-medium"></p>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-item p-4 rounded-2xl bg-white border border-orange-200" data-answer="the" data-explanation="Great job! Both you and the waiter know which bill you mean—the bill for your table.">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <p class="text-sm sm:text-base font-medium text-stone-800">
+                3. We are ready to leave. Could you bring us <span class="blank-slot inline-block min-w-[44px] text-center font-bold text-orange-600 border-b-2 border-orange-400">___</span> bill, please?
+              </p>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="checkAnswer(this, 'a')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">a</button>
+                <button onclick="checkAnswer(this, 'an')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">an</button>
+                <button onclick="checkAnswer(this, 'the')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">the</button>
+                <button onclick="checkAnswer(this, '—')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">—</button>
+              </div>
+            </div>
+            <p class="feedback-text text-xs mt-2 hidden font-medium"></p>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-item p-4 rounded-2xl bg-white border border-orange-200" data-answer="—" data-explanation="Yes! Daily meals like 'breakfast' take no article when talking about routine.">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <p class="text-sm sm:text-base font-medium text-stone-800">
+                4. Every morning, I have <span class="blank-slot inline-block min-w-[44px] text-center font-bold text-orange-600 border-b-2 border-orange-400">___</span> breakfast at 8:30 before work.
+              </p>
+              <div class="flex gap-2 shrink-0">
+                <button onclick="checkAnswer(this, 'a')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">a</button>
+                <button onclick="checkAnswer(this, 'an')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">an</button>
+                <button onclick="checkAnswer(this, 'the')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">the</button>
+                <button onclick="checkAnswer(this, '—')" class="quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm">—</button>
+              </div>
+            </div>
+            <p class="feedback-text text-xs mt-2 hidden font-medium"></p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Controls -->
+  <footer class="w-full max-w-5xl mx-auto px-4 sm:px-8 pb-6 pt-2 flex items-center justify-between">
+    <button id="prevBtn" onclick="prevSlide()" class="px-4 sm:px-5 py-2.5 rounded-2xl bg-white/80 hover:bg-white text-stone-800 font-semibold text-sm border border-orange-200/80 shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+      <span>←</span>
+      <span class="hidden sm:inline">Previous</span>
+    </button>
+
+    <!-- Slide Dots & Counter -->
+    <div class="flex items-center gap-3">
+      <div id="slideDots" class="hidden md:flex items-center gap-1.5"></div>
+      <span id="slideCounter" class="text-xs sm:text-sm font-bold text-orange-900 bg-white/80 px-3.5 py-1.5 rounded-full border border-orange-200/80">
+        1 / 13
+      </span>
+    </div>
+
+    <button id="nextBtn" onclick="nextSlide()" class="px-4 sm:px-5 py-2.5 rounded-2xl sunset-gradient text-white font-semibold text-sm shadow-md shadow-orange-500/20 hover:opacity-95 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+      <span class="hidden sm:inline">Next</span>
+      <span>→</span>
+    </button>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+
+    const progressBar = document.getElementById('progressBar');
+    const slideCounter = document.getElementById('slideCounter');
+    const slideTopicBadge = document.getElementById('slideTopicBadge');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const slideDots = document.getElementById('slideDots');
+
+    // Create navigation dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+      dot.className = 'w-2 h-2 rounded-full transition-all duration-200 bg-orange-300 hover:bg-orange-500';
+      dot.onclick = () => goToSlide(idx);
+      slideDots.appendChild(dot);
+    });
+
+    function updateUI() {
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === currentSlide);
+      });
+
+      // Update progress bar
+      const percentage = ((currentSlide + 1) / totalSlides) * 100;
+      progressBar.style.width = `${percentage}%`;
+
+      // Update counter & topic badge
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      slideTopicBadge.textContent = slides[currentSlide].dataset.topic || 'Grammar';
+
+      // Update buttons
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      // Update dots
+      const dots = slideDots.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.className = 'w-5 h-2 rounded-full transition-all duration-200 bg-orange-600';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full transition-all duration-200 bg-orange-300 hover:bg-orange-400';
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateUI();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        // Avoid triggering spacebar slide change if focusing a button
+        if (e.key === ' ' && document.activeElement.tagName === 'BUTTON') return;
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Touch swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Interactive Quiz Logic
+    function checkAnswer(button, chosen) {
+      const item = button.closest('.quiz-item');
+      const correctAnswer = item.dataset.answer;
+      const explanation = item.dataset.explanation;
+      const blankSlot = item.querySelector('.blank-slot');
+      const feedbackText = item.querySelector('.feedback-text');
+      const buttons = item.querySelectorAll('.quiz-btn');
+
+      blankSlot.textContent = chosen;
+      feedbackText.classList.remove('hidden');
+
+      if (chosen === correctAnswer) {
+        buttons.forEach(btn => {
+          btn.disabled = true;
+          btn.classList.remove('bg-orange-50', 'hover:bg-orange-100');
+          if (btn === button) {
+            btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+          } else {
+            btn.classList.add('opacity-40');
+          }
+        });
+        blankSlot.className = 'blank-slot inline-block min-w-[44px] text-center font-bold text-emerald-600 border-b-2 border-emerald-500';
+        feedbackText.textContent = `✅ ${explanation}`;
+        feedbackText.className = 'feedback-text text-xs mt-2 font-medium text-emerald-700';
+      } else {
+        button.classList.remove('bg-orange-50');
+        button.classList.add('bg-rose-100', 'border-rose-300', 'text-rose-800');
+        blankSlot.className = 'blank-slot inline-block min-w-[44px] text-center font-bold text-rose-600 border-b-2 border-rose-400';
+        feedbackText.textContent = `❌ Not quite! Try another option.`;
+        feedbackText.className = 'feedback-text text-xs mt-2 font-medium text-rose-700';
+      }
+    }
+
+    function resetQuiz() {
+      const items = document.querySelectorAll('.quiz-item');
+      items.forEach(item => {
+        const blankSlot = item.querySelector('.blank-slot');
+        const feedbackText = item.querySelector('.feedback-text');
+        const buttons = item.querySelectorAll('.quiz-btn');
+
+        blankSlot.textContent = '___';
+        blankSlot.className = 'blank-slot inline-block min-w-[44px] text-center font-bold text-orange-600 border-b-2 border-orange-400';
+        feedbackText.classList.add('hidden');
+        feedbackText.textContent = '';
+
+        buttons.forEach(btn => {
+          btn.disabled = false;
+          btn.className = 'quiz-btn px-3.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-200 font-semibold text-sm';
+        });
+      });
+    }
+
+    // Initialize
+    updateUI();
+  </script>
+</body>
+</html>
